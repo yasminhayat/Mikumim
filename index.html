@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מיקומים בית</title>
+<meta name="claude:search" content="A searchable list of 24 saved map points grouped into three sections. Each point has buttons that open navigation in Waze or Google Maps and a button to copy its coordinates. Hebrew, right to left, designed for phones. Also known as a location directory or waypoint list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+/* layout: one calm column, sticky search + group filter, grouped cards with big tap targets */
+:root{--bg:#eef1f4;--card:#fff;--ink:#17212b;--mute:#5b6773;--line:#d9dfe5;--act:#0b5c6b;--actink:#fff;--g1:#880e4f;--g2:#c24a00;--g3:#8e24aa;--chip:#e2e7ec;--map:#1a5fd1;--mapink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181e;--card:#1b232b;--ink:#e8edf2;--mute:#9aa7b3;--line:#2c3742;--act:#47b4c6;--actink:#06242a;--g1:#f06aa6;--g2:#ff9a52;--g3:#cf7ae0;--chip:#26313b;--map:#8ab4f8;--mapink:#0a1d3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12181e;--card:#1b232b;--ink:#e8edf2;--mute:#9aa7b3;--line:#2c3742;--act:#47b4c6;--actink:#06242a;--g1:#f06aa6;--g2:#ff9a52;--g3:#cf7ae0;--chip:#26313b;--map:#8ab4f8;--mapink:#0a1d3a;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.g1{--c:var(--g1)}.g2{--c:var(--g2)}.g3{--c:var(--g3)}
+</style>
+</head>
+<body>
+<style>
+.top-bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto}
+.top-bar h1{margin:0 0 10px;font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.top-bar h1 small{font-size:14px;font-weight:400;color:var(--mute)}
+.maplink{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin:0 0 12px;border-radius:14px;background:var(--map);color:var(--mapink);font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(26,115,232,.35)}
+.maplink:active{transform:scale(.99)}
+.maplink:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px}
+.search:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid transparent;border-radius:19px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip span{color:var(--mute);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip.on span{color:inherit;opacity:.7}
+</style>
+<header class="top-bar"><div class="wrap">
+<h1>מיקומים בית <small id="count">24 נקודות</small></h1>
+<a class="maplink" href="https://www.google.com/maps/d/viewer?mid=1tps-lsftvjsrMLcqq1v6je5TFbGvVbg" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>פתיחת כל הנקודות במפה של Google</span></a>
+<input class="search" id="q" type="search" placeholder="חיפוש נקודה לפי שם" autocomplete="off" aria-label="חיפוש נקודה לפי שם">
+<div class="chips" role="group" aria-label="סינון לפי קבוצה">
+<button class="chip on" type="button" data-g="all">הכל <span>24</span></button>
+<button class="chip g1" type="button" data-g="0"><i></i>פקודת רעם <span>4</span></button>
+<button class="chip g2" type="button" data-g="1"><i></i>תא שטח: כיכר סדום - הגנת הישוב <span>15</span></button>
+<button class="chip g3" type="button" data-g="2"><i></i>תא שטח: ציר 90 - הברחות <span>5</span></button>
+</div>
+</div></header>
+<style>
+main{padding:14px 16px 40px}
+.grp{margin-bottom:26px}
+.grp h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px;font-weight:700;color:var(--c)}
+.grp h2 i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.grp h2 span{margin-inline-start:auto;font-size:14px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pt{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.pt h3{margin:0;font-size:18px;font-weight:700;text-wrap:balance}
+.pt .d{margin:4px 0 0;color:var(--mute);font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.waze,.btn.gm{background:var(--act);color:var(--actink);border-color:var(--act);font-weight:500;flex:1 1 150px}
+.btn.alt{flex:1 1 130px}
+.btn em{font-style:normal;color:var(--mute);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:13px}
+.cp{flex:1 1 100%;justify-content:space-between}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px 0}
+.pt[hidden],.grp[hidden]{display:none}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
+
+</style>
+<main><div class="wrap">
+<section class="grp g1" data-g="0">
+<h2><i></i>פקודת רעם<span>4</span></h2>
+<ul>
+<li class="pt" data-s="רעם 4 ">
+<div class="top"><h3>רעם 4</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.953444,35.378611&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.953444,35.378611&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.953444, 35.378611"><span class="ltr">30.953444, 35.378611</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="רעם 3 ">
+<div class="top"><h3>רעם 3</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.940778,35.382056&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.940778,35.382056&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.940778, 35.382056"><span class="ltr">30.940778, 35.382056</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="רעם 2 ">
+<div class="top"><h3>רעם 2</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.936667,35.383833&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.936667,35.383833&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.936667, 35.383833"><span class="ltr">30.936667, 35.383833</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="רעם 1 ">
+<div class="top"><h3>רעם 1</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.931389,35.379333&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.931389,35.379333&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.931389, 35.379333"><span class="ltr">30.931389, 35.379333</span><em>העתקה</em></button>
+</div>
+</li>
+</ul>
+</section>
+<section class="grp g2" data-g="1">
+<h2><i></i>תא שטח: כיכר סדום - הגנת הישוב<span>15</span></h2>
+<ul>
+<li class="pt" data-s="שער 13 מעבר לציר עתליה">
+<div class="top"><h3>שער 13</h3></div>
+<p class="d">מעבר לציר עתליה</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.947472,35.412333&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.947472,35.412333&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.947472, 35.412333"><span class="ltr">30.947472, 35.412333</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="שער 18 חסימת רכב שמגיע על עתליה מהחווארים">
+<div class="top"><h3>שער 18</h3></div>
+<p class="d">חסימת רכב שמגיע על עתליה מהחווארים</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.92925,35.378639&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.92925,35.378639&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.92925, 35.378639"><span class="ltr">30.92925, 35.378639</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="ש.ג אחורי עין תמר - רגלי ">
+<div class="top"><h3>ש.ג אחורי עין תמר - רגלי</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.942472,35.376556&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.942472,35.376556&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.942472, 35.376556"><span class="ltr">30.942472, 35.376556</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="אייפל עמדת שמירה צהלית שנראת כמו אייפל, על ציר עתליה לקראת ק.ד 860">
+<div class="top"><h3>אייפל</h3></div>
+<p class="d">עמדת שמירה צהלית שנראת כמו אייפל, על ציר עתליה לקראת ק.ד 860</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.965917,35.411528&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.965917,35.411528&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.965917, 35.411528"><span class="ltr">30.965917, 35.411528</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="בית כנסת נאות הכיכר ">
+<div class="top"><h3>בית כנסת נאות הכיכר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.934056,35.378028&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.934056,35.378028&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.934056, 35.378028"><span class="ltr">30.934056, 35.378028</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="בריכת שחייה נאות הכיכר ">
+<div class="top"><h3>בריכת שחייה נאות הכיכר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.93362,35.375719&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.93362,35.375719&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.93362, 35.375719"><span class="ltr">30.93362, 35.375719</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="גן ילדים נאות הכיכר ">
+<div class="top"><h3>גן ילדים נאות הכיכר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.93375,35.378222&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.93375,35.378222&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.93375, 35.378222"><span class="ltr">30.93375, 35.378222</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="המבצר ">
+<div class="top"><h3>המבצר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.933611,35.376306&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.933611,35.376306&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.933611, 35.376306"><span class="ltr">30.933611, 35.376306</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="חאן פאטה מורגנה ">
+<div class="top"><h3>חאן פאטה מורגנה</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.929981,35.382589&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.929981,35.382589&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.929981, 35.382589"><span class="ltr">30.929981, 35.382589</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="כללית - נאפ&quot;ל נאות הכיכר ">
+<div class="top"><h3>כללית - נאפ&quot;ל נאות הכיכר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.933806,35.376861&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.933806,35.376861&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.933806, 35.376861"><span class="ltr">30.933806, 35.376861</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="נחל אמציהו ">
+<div class="top"><h3>נחל אמציהו</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.940306,35.366333&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.940306,35.366333&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.940306, 35.366333"><span class="ltr">30.940306, 35.366333</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="עין תמר החדשה ">
+<div class="top"><h3>עין תמר החדשה</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.944111,35.374056&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.944111,35.374056&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.944111, 35.374056"><span class="ltr">30.944111, 35.374056</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="עמדת קנאפו ">
+<div class="top"><h3>עמדת קנאפו</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.932472,35.379972&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.932472,35.379972&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.932472, 35.379972"><span class="ltr">30.932472, 35.379972</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="תצפית עין תמר לא לסאוונה">
+<div class="top"><h3>תצפית עין תמר</h3></div>
+<p class="d">לא לסאוונה</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.943528,35.365917&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.943528,35.365917&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.943528, 35.365917"><span class="ltr">30.943528, 35.365917</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="מתנ&quot;ס עין תמר ">
+<div class="top"><h3>מתנ&quot;ס עין תמר</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.944444,35.374694&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.944444,35.374694&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.944444, 35.374694"><span class="ltr">30.944444, 35.374694</span><em>העתקה</em></button>
+</div>
+</li>
+</ul>
+</section>
+<section class="grp g3" data-g="2">
+<h2><i></i>תא שטח: ציר 90 - הברחות<span>5</span></h2>
+<ul>
+<li class="pt" data-s="צומת פוליצר-שרונה צומת כבישים 90-2499">
+<div class="top"><h3>צומת פוליצר-שרונה</h3></div>
+<p class="d">צומת כבישים 90-2499</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.995111,35.341167&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.995111,35.341167&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.995111, 35.341167"><span class="ltr">30.995111, 35.341167</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="צומת הערבה צומת כבישים 90-25">
+<div class="top"><h3>צומת הערבה</h3></div>
+<p class="d">צומת כבישים 90-25</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.989667,35.310306&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.989667,35.310306&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.989667, 35.310306"><span class="ltr">30.989667, 35.310306</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="חניון דרך הערבה ">
+<div class="top"><h3>חניון דרך הערבה</h3></div>
+
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.863787,35.262913&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.863787,35.262913&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.863787, 35.262913"><span class="ltr">30.863787, 35.262913</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="ההר של אופיר על ציר 90 מול ק.ד 837">
+<div class="top"><h3>ההר של אופיר</h3></div>
+<p class="d">על ציר 90 מול ק.ד 837</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.920778,35.278056&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.920778,35.278056&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.920778, 35.278056"><span class="ltr">30.920778, 35.278056</span><em>העתקה</em></button>
+</div>
+</li>
+<li class="pt" data-s="נחל תמר תצפית תמר על כביש 25">
+<div class="top"><h3>נחל תמר</h3></div>
+<p class="d">תצפית תמר על כביש 25</p>
+<div class="act">
+<a class="btn gm" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.984428,35.298604&amp;travelmode=driving" target="_blank" rel="noopener">נווט ב-Google Maps</a>
+<a class="btn waze" href="https://waze.com/ul?ll=30.984428,35.298604&amp;navigate=yes" target="_blank" rel="noopener">נווט ב-Waze</a>
+<button class="btn alt cp" type="button" data-c="30.984428, 35.298604"><span class="ltr">30.984428, 35.298604</span><em>העתקה</em></button>
+</div>
+</li>
+</ul>
+</section>
+<p class="empty" id="empty">לא נמצאה נקודה בשם הזה.</p>
+<p class="note">כפתורי הניווט פותחים את האפליקציה שבטלפון. את כל הנקודות אפשר לראות במפה למעלה.</p>
+</div></main>
+<script>
+(function(){
+var q=document.getElementById('q'),chips=[].slice.call(document.querySelectorAll('.chip')),grps=[].slice.call(document.querySelectorAll('.grp')),cnt=document.getElementById('count'),empty=document.getElementById('empty'),cur='all';
+function norm(s){return (s||'').toLowerCase().replace(/[\u0591-\u05c7"'׳״]/g,'').trim()}
+function apply(){
+  var t=norm(q.value),shown=0;
+  grps.forEach(function(g){
+    var ok=cur==='all'||g.dataset.g===cur,n=0;
+    [].forEach.call(g.querySelectorAll('.pt'),function(p){
+      var m=ok&&(!t||norm(p.dataset.s).indexOf(t)>-1);p.hidden=!m;if(m)n++;
+    });
+    g.hidden=n===0;shown+=n;
+  });
+  cnt.textContent=shown+' נקודות';empty.style.display=shown?'none':'block';
+}
+q.addEventListener('input',apply);
+chips.forEach(function(c){c.addEventListener('click',function(){cur=c.dataset.g;chips.forEach(function(x){x.classList.toggle('on',x===c)});apply();})});
+[].forEach.call(document.querySelectorAll('.cp'),function(b){b.addEventListener('click',function(){
+  var em=b.querySelector('em'),old=em.textContent;
+  function done(){em.textContent='הועתק';setTimeout(function(){em.textContent=old},1400)}
+  try{navigator.clipboard.writeText(b.dataset.c).then(done,function(){em.textContent='לא הועתק'})}catch(e){em.textContent='לא הועתק'}
+})});
+})();
+</script>
+</body>
+</html>
